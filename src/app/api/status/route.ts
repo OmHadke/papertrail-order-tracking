@@ -56,8 +56,7 @@ export async function POST(request: NextRequest) {
 
   let statusMessage: string;
   if (isOnHold) {
-    statusMessage =
-      "Your order is currently paused while we wait for additional information. Our team will reach out if anything is needed from you.";
+    statusMessage = "Your order is paused. Our team is looking into it.";
   } else if (isLate) {
     statusMessage = `${CUSTOMER_STAGE_DESCRIPTIONS[stage as ActiveStage]} Your order is taking longer than expected, and our team is actively working on it.`;
   } else {

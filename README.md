@@ -42,7 +42,7 @@ The **9 AM Top 10 Queue** (`pickTopOrders` in `src/lib/domain.ts`) filters out `
 3. **Tie-breaker:** Longest time waiting in the current stage (`stageSince`).
 
 **One case where it would pick badly:**  
-An `ON_HOLD` order that has been stuck for weeks (e.g., `PT-1009`, on hold since `2026-12-29`) is pushed below all active orders, so the team might never follow up to unblock it.
+An `ON_HOLD` order that has been stuck for weeks (e.g., `PT-1009`, on hold since `2026-12-29`) is pushed below all active orders—it appears 10th in the sample data, and drops off the list once 10 or more active orders exist, so the team might never follow up to unblock it.
 
 **What I'd ask the operations lead before building more:**  
 "Do you want `ON_HOLD` orders older than N days to resurface in your morning queue for follow-up, and do all stages take roughly the same effort or should quick wins (like `ISSUED` → `DELIVERED`) be weighted differently?"

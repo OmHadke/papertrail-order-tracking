@@ -271,9 +271,9 @@ export function pickTopOrders<T extends PrioritizableOrder>(
     const bHold = b.order.stage === "ON_HOLD" ? 1 : 0;
     if (aHold !== bHold) return aHold - bHold;
 
-    // 2. Fewer working days until effective deadline
-    if (a.daysToEffectiveDeadline !== b.daysToEffectiveDeadline) {
-      return a.daysToEffectiveDeadline - b.daysToEffectiveDeadline;
+    // 2. Earlier effective deadline first
+    if (a.effectiveDeadline !== b.effectiveDeadline) {
+      return a.effectiveDeadline.localeCompare(b.effectiveDeadline);
     }
 
     // 3. Longest waiting in current stage (older stageSince first)
