@@ -2,6 +2,8 @@
 
 An internal operations dashboard and customer status portal for PaperTrail, built with **Next.js (App Router)**, **TypeScript**, **Prisma**, **SQLite**, **Tailwind CSS**, and **Vitest**.
 
+- **Live Demo:** https://papertrail-order-tracking.onrender.com/ *(Hosted on Render's free tier: the service sleeps after inactivity so the first load may take ~30–60s, and the SQLite database resets to the seeded sample data on restart.)*
+
 ---
 
 ## How to Run (3 Commands)
